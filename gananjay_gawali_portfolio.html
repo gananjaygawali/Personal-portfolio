@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gananjay Gawali — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IM+Fell+English:ital@0;1&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --parchment: #ede5d0;
+    --aged: #d4c4a0;
+    --brown-dark: #2c1f0e;
+    --brown-mid: #5c3d1e;
+    --brown-light: #8b5e3c;
+    --rust: #9b4521;
+    --gold: #b8860b;
+    --olive: #4a4a2a;
+    --ink: #1a1208;
+    --border: #9b7d4a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'IM Fell English', serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(154,120,60,0.04) 28px, rgba(154,120,60,0.04) 29px),
+      repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(154,120,60,0.02) 28px, rgba(154,120,60,0.02) 29px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--brown-dark);
+    border-bottom: 3px double var(--gold);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--aged);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    color: var(--aged);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    background: var(--brown-dark);
+    border-bottom: 4px double var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, #3d2506 0%, #1a0e02 100%);
+  }
+
+  .hero-ornament {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 1.5rem;
+    position: relative;
+    animation: fadeIn 1s ease both;
+  }
+  .hero-ornament::before { content: '— '; opacity: 0.6; }
+  .hero-ornament::after { content: ' —'; opacity: 0.6; }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    position: relative;
+    animation: fadeIn 1s 0.2s ease both;
+    text-shadow: 0 2px 40px rgba(184,134,11,0.15);
+  }
+
+  .hero-name em {
+    display: block;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.65em;
+  }
+
+  .hero-divider {
+    width: 200px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2rem auto;
+    position: relative;
+    animation: fadeIn 1s 0.4s ease both;
+  }
+  .hero-divider::before {
+    content: '✦';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--brown-dark);
+    padding: 0 8px;
+    color: var(--gold);
+    font-size: 0.9rem;
+  }
+
+  .hero-tagline {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--aged);
+    max-width: 500px;
+    line-height: 1.6;
+    position: relative;
+    animation: fadeIn 1s 0.6s ease both;
+  }
+
+  .hero-badge {
+    margin-top: 2.5rem;
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 0.5rem 1.8rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    animation: fadeIn 1s 0.8s ease both;
+    position: relative;
+  }
+
+  .stamp {
+    position: absolute;
+    right: 5%;
+    bottom: 8%;
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--rust);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    transform: rotate(-12deg);
+    opacity: 0.55;
+    animation: fadeIn 1.5s 1s ease both;
+  }
+  .stamp span {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+  .stamp strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--rust);
+    display: block;
+  }
+
+  /* SECTION LAYOUT */
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--brown-dark);
+    line-height: 1.1;
+  }
+
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.2rem auto;
+    justify-content: center;
+  }
+  .section-rule::before,
+  .section-rule::after {
+    content: '';
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: var(--border);
+  }
+  .rule-ornament { color: var(--gold); font-size: 0.8rem; }
+
+  /* ABOUT */
+  #about { background: var(--parchment); border-top: 2px solid var(--aged); border-bottom: 2px solid var(--aged); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-card {
+    background: var(--brown-dark);
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid var(--gold);
+    position: relative;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(184,134,11,0.3);
+    pointer-events: none;
+  }
+
+  .avatar-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--rust);
+    border: 2px solid var(--gold);
+    margin: 0 auto 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .about-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+
+  .about-card-role {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    text-align: left;
+  }
+  .detail-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 50px;
+    padding-top: 2px;
+  }
+  .detail-val {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.85rem;
+    color: var(--aged);
+    line-height: 1.4;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    color: var(--brown-mid);
+    margin-bottom: 1.2rem;
+    line-height: 1.85;
+  }
+  .about-text p:first-child::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    float: left;
+    line-height: 0.8;
+    margin: 0.05em 0.1em 0 0;
+    color: var(--rust);
+  }
+
+  /* SKILLS */
+  #skills { background: var(--cream); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-cat {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    background: var(--parchment);
+    position: relative;
+  }
+  .skill-cat::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; right: -4px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--aged);
+    z-index: -1;
+  }
+
+  .skill-cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--aged);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-tag {
+    display: inline-block;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    background: var(--brown-dark);
+    color: var(--aged);
+    padding: 3px 10px;
+    margin: 3px 3px 3px 0;
+    letter-spacing: 0.06em;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--brown-dark); }
+  #projects .section-title { color: var(--cream); }
+  #projects .section-label { color: var(--gold); }
+  #projects .rule-ornament { color: var(--gold); }
+  #projects .section-rule::before,
+  #projects .section-rule::after { background: var(--gold); opacity: 0.4; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+
+  .project-card {
+    border: 1px solid rgba(184,134,11,0.4);
+    padding: 1.8rem;
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    transition: transform 0.25s, border-color 0.25s;
+    cursor: default;
+  }
+  .project-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(184,134,11,0.15);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-desc {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.9rem;
+    color: var(--aged);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .project-stack { display: flex; flex-wrap: wrap; gap: 4px; }
+  .stack-tag {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    border: 1px solid rgba(184,134,11,0.4);
+    padding: 2px 8px;
+  }
+
+  .project-year {
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    color: rgba(184,134,11,0.5);
+    letter-spacing: 0.1em;
+  }
+
+  /* EDUCATION */
+  #education { background: var(--parchment); border-top: 2px solid var(--aged); border-bottom: 2px solid var(--aged); }
+
+  .edu-timeline { position: relative; padding-left: 2.5rem; }
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem; top: 0; bottom: 0;
+    width: 1px;
+    background: repeating-linear-gradient(180deg, var(--border) 0, var(--border) 8px, transparent 8px, transparent 14px);
+  }
+
+  .edu-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: var(--cream);
+    border: 1px solid var(--aged);
+  }
+  .edu-item::before {
+    content: '✦';
+    position: absolute;
+    left: -2.2rem;
+    top: 1.5rem;
+    color: var(--gold);
+    font-size: 0.75rem;
+    background: var(--parchment);
+    padding: 2px;
+  }
+
+  .edu-year {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--brown-dark);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-inst {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--brown-light);
+    margin-bottom: 0.6rem;
+  }
+
+  .edu-note {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.88rem;
+    color: var(--brown-mid);
+    line-height: 1.5;
+  }
+
+  .edu-badge {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--brown-dark);
+    color: var(--gold);
+    padding: 3px 10px;
+  }
+
+  /* BLOG */
+  #blog { background: var(--cream); }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+
+  .blog-card {
+    border-top: 3px solid var(--rust);
+    padding: 1.5rem;
+    background: var(--parchment);
+    transition: box-shadow 0.2s;
+    cursor: default;
+  }
+  .blog-card:hover { box-shadow: 4px 4px 0 var(--aged); }
+
+  .blog-date {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .blog-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--brown-dark);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+
+  .blog-excerpt {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.88rem;
+    color: var(--brown-mid);
+    line-height: 1.6;
+  }
+
+  .blog-readmore {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    border-bottom: 1px solid currentColor;
+    cursor: pointer;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--brown-dark); }
+  #contact .section-title { color: var(--cream); }
+  #contact .section-label { color: var(--gold); }
+  #contact .rule-ornament { color: var(--gold); }
+  #contact .section-rule::before,
+  #contact .section-rule::after { background: var(--gold); opacity: 0.4; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-info p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--aged);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    align-items: flex-start;
+  }
+  .contact-item-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    min-width: 60px;
+    padding-top: 2px;
+  }
+  .contact-item-val {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.92rem;
+    color: var(--aged);
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(184,134,11,0.3);
+    padding: 0.7rem 1rem;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.95rem;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(212,196,160,0.4); }
+
+  .btn-send {
+    align-self: flex-start;
+    background: var(--rust);
+    border: 2px solid var(--rust);
+    color: var(--cream);
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.75rem 2rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-send:hover { background: transparent; color: var(--rust); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 3px double var(--gold);
+    padding: 2rem;
+    text-align: center;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: rgba(212,196,160,0.2);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.15em;
+  }
+  .footer-text {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: rgba(212,196,160,0.4);
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 650px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 0.8rem; }
+    .nav-links a { font-size: 0.62rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#hero">G. Gawali</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#blog">Journal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ornament">Portfolio</div>
+  <h1 class="hero-name">
+    Gananjay
+    <em>Gawali</em>
+  </h1>
+  <div class="hero-divider"></div>
+  <p class="hero-tagline">Computer Engineering student crafting thoughtful solutions, one line of code at a time.</p>
+  <div class="hero-badge">Undergraduate · 2nd Year · Computer Engineering</div>
+  <div class="stamp">
+    <span>Est.</span>
+    <strong>2024</strong>
+    <span>Student<br>Engineer</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">§ I. Introduction</span>
+      <h2 class="section-title">About the Author</h2>
+      <div class="section-rule"><span class="rule-ornament">✦</span></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <div class="about-card">
+          <div class="avatar-circle">GG</div>
+          <p class="about-card-name">Gananjay Gawali</p>
+          <p class="about-card-role">Computer Engineer</p>
+          <div class="about-detail-row">
+            <span class="detail-label">Year</span>
+            <span class="detail-val">2nd Year, B.Tech</span>
+          </div>
+          <div class="about-detail-row">
+            <span class="detail-label">Field</span>
+            <span class="detail-val">Computer Engineering</span>
+          </div>
+          <div class="about-detail-row">
+            <span class="detail-label">Univ.</span>
+            <span class="detail-val">G.H. Raisoni International Skill Tech University</span>
+          </div>
+          <div class="about-detail-row">
+            <span class="detail-label">City</span>
+            <span class="detail-val">Nagpur, Maharashtra, India</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>Hello! I am Gananjay Gawali, a passionate computer engineering student currently pursuing my B.Tech at G.H. Raisoni International Skill Tech University. My journey in technology began with curiosity about how the digital world is built — and it has only grown stronger since.</p>
+        <p>I thrive at the intersection of creativity and logic, exploring projects that challenge conventional thinking. Whether it is crafting clean code or designing intuitive systems, I believe in building things that make a difference.</p>
+        <p>When not behind a screen, I enjoy exploring new ideas, reading about emerging technologies, and collaborating with like-minded peers to turn concepts into reality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">§ II. Proficiencies</span>
+      <h2 class="section-title">Skills & Craft</h2>
+      <div class="section-rule"><span class="rule-ornament">✦</span></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <p class="skill-cat-title">Languages</p>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C / C++</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">SQL</span>
+      </div>
+      <div class="skill-cat">
+        <p class="skill-cat-title">Frameworks</p>
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Express</span>
+        <span class="skill-tag">Bootstrap</span>
+        <span class="skill-tag">Flask</span>
+      </div>
+      <div class="skill-cat">
+        <p class="skill-cat-title">Tools & Platforms</p>
+        <span class="skill-tag">Git & GitHub</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Figma</span>
+      </div>
+      <div class="skill-cat">
+        <p class="skill-cat-title">Core Concepts</p>
+        <span class="skill-tag">DSA</span>
+        <span class="skill-tag">OOP</span>
+        <span class="skill-tag">DBMS</span>
+        <span class="skill-tag">Networking</span>
+        <span class="skill-tag">OS Fundamentals</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">§ III. Works</span>
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="section-rule"><span class="rule-ornament">✦</span></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-year">2024</span>
+        <div class="project-num">01</div>
+        <p class="project-title">Student Task Manager</p>
+        <p class="project-desc">A full-stack web application to help students organize tasks, deadlines, and academic goals with priority tracking.</p>
+        <div class="project-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">MySQL</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <span class="project-year">2024</span>
+        <div class="project-num">02</div>
+        <p class="project-title">Weather Dashboard</p>
+        <p class="project-desc">Real-time weather visualization app consuming public API data, showing forecasts, humidity, and wind conditions on a clean interface.</p>
+        <div class="project-stack">
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">HTML/CSS</span>
+          <span class="stack-tag">REST API</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <span class="project-year">2025</span>
+        <div class="project-num">03</div>
+        <p class="project-title">College Notice Board</p>
+        <p class="project-desc">A digital notice board system for the university, allowing faculty to post, edit, and manage announcements in real time.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Flask</span>
+          <span class="stack-tag">SQLite</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <span class="project-year">2025</span>
+        <div class="project-num">04</div>
+        <p class="project-title">Expense Tracker CLI</p>
+        <p class="project-desc">A command-line personal finance tracker built in Python featuring category-wise summaries and monthly reports in CSV format.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">CSV</span>
+          <span class="stack-tag">CLI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">§ IV. Academics</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-rule"><span class="rule-ornament">✦</span></div>
+    </div>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <p class="edu-year">2023 — Present</p>
+        <p class="edu-degree">B.Tech in Computer Engineering</p>
+        <p class="edu-inst">G.H. Raisoni International Skill Tech University, Nagpur</p>
+        <p class="edu-note">Currently in 2nd year, studying core computer science subjects including data structures, algorithms, database management, operating systems, and web technologies.</p>
+        <span class="edu-badge">Ongoing · 2nd Year</span>
+      </div>
+      <div class="edu-item">
+        <p class="edu-year">2021 — 2023</p>
+        <p class="edu-degree">Higher Secondary Certificate (HSC)</p>
+        <p class="edu-inst">Science Stream — Maharashtra State Board</p>
+        <p class="edu-note">Completed 12th grade with a focus on Physics, Chemistry, and Mathematics, laying a strong foundation for engineering studies.</p>
+        <span class="edu-badge">Completed · Maharashtra Board</span>
+      </div>
+      <div class="edu-item">
+        <p class="edu-year">Prior to 2021</p>
+        <p class="edu-degree">Secondary School Certificate (SSC)</p>
+        <p class="edu-inst">Maharashtra State Board</p>
+        <p class="edu-note">Completed 10th grade with distinction, demonstrating academic aptitude in Mathematics and Sciences.</p>
+        <span class="edu-badge">Completed · SSC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG / JOURNAL -->
+<section id="blog">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">§ V. Journal</span>
+      <h2 class="section-title">Blog & Timeline</h2>
+      <div class="section-rule"><span class="rule-ornament">✦</span></div>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <p class="blog-date">April 2025</p>
+        <p class="blog-title">What I Learned Building My First Full-Stack App</p>
+        <p class="blog-excerpt">Diving into React and Node.js felt overwhelming at first — but the moment everything clicked together was worth every debugging session.</p>
+        <span class="blog-readmore">Read more →</span>
+      </div>
+      <div class="blog-card">
+        <p class="blog-date">February 2025</p>
+        <p class="blog-title">Navigating 2nd Year: Tips for CS Students</p>
+        <p class="blog-excerpt">A personal reflection on managing coursework, personal projects, and the importance of building in public even as a beginner.</p>
+        <span class="blog-readmore">Read more →</span>
+      </div>
+      <div class="blog-card">
+        <p class="blog-date">November 2024</p>
+        <p class="blog-title">Why Every Student Should Learn Git Early</p>
+        <p class="blog-excerpt">Version control changed how I think about code. It's not just a tool — it's a mindset that encourages thoughtful, iterative work.</p>
+        <span class="blog-readmore">Read more →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">§ VI. Correspondence</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="section-rule"><span class="rule-ornament">✦</span></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>Whether it is a collaboration, an opportunity, or simply a conversation about technology and ideas — I welcome correspondence from all quarters.</p>
+        <div class="contact-item">
+          <span class="contact-item-label">Email</span>
+          <span class="contact-item-val">gananjay.gawali@example.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">GitHub</span>
+          <span class="contact-item-val">github.com/gananjay</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">LinkedIn</span>
+          <span class="contact-item-val">linkedin.com/in/gananjay-gawali</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">City</span>
+          <span class="contact-item-val">Nagpur, Maharashtra, India</span>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Your message here..."></textarea>
+        </div>
+        <button class="btn-send">Dispatch Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-name">Gananjay Gawali</p>
+  <p class="footer-text">© 2025 · All Rights Reserved · Crafted with dedication</p>
+</footer>
+
+</body>
+</html>
